@@ -1,0 +1,291 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# A lightweight YELLOW smoke plume visual effect.
+
+PROTO SmokeYellow [
+  field SFVec3f    translation   0 0 0
+  field SFRotation rotation      0 0 1 0
+  field SFString   name          "smoke_yellow"
+  field SFFloat    smokeRadius   0.25
+  field SFVec3f    scale         1 1 1
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Transform {
+        scale IS scale
+        children [
+        # Sphere 1 – Dense base
+      Transform {
+        translation 0.03 0.02 0
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.55 0.45 0.12
+              emissiveColor 0.15 0.12 0.03
+              transparency 0.35
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius IS smokeRadius
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 2 – Dense base
+      Transform {
+        translation -0.04 0.03 0.06
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.60 0.50 0.15
+              emissiveColor 0.12 0.10 0.03
+              transparency 0.38
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.28
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 3 – Dense base
+      Transform {
+        translation 0.05 -0.02 0.12
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.62 0.52 0.18
+              emissiveColor 0.10 0.08 0.03
+              transparency 0.4
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.32
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 4 – Rising layer
+      Transform {
+        translation -0.06 0.04 0.22
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.65 0.55 0.20
+              emissiveColor 0.08 0.06 0.02
+              transparency 0.45
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.36
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 5 – Rising layer
+      Transform {
+        translation 0.07 -0.03 0.34
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.67 0.57 0.24
+              emissiveColor 0.07 0.05 0.02
+              transparency 0.5
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.4
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 6 – Rising layer
+      Transform {
+        translation -0.04 0.06 0.46
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.69 0.59 0.27
+              emissiveColor 0.06 0.04 0.02
+              transparency 0.55
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.44
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 7 – Rising layer
+      Transform {
+        translation 0.05 0.05 0.6
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.70 0.62 0.30
+              emissiveColor 0.05 0.03 0.01
+              transparency 0.6
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.48
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 8 – Rising layer
+      Transform {
+        translation -0.07 -0.04 0.76
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.72 0.65 0.35
+              emissiveColor 0.03 0.02 0.01
+              transparency 0.65
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.52
+              subdivision 2
+            }
+          }
+        ]
+      }
+      # Sphere 9 – Dispersing upper
+      Transform {
+        translation 0.06 0.03 0.94
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.75 0.68 0.40
+              emissiveColor 0.02 0.02 0.01
+              transparency 0.7
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.56
+              subdivision 2
+            }
+          }
+        ]
+      }
+        # Sphere 10 – Dispersing upper
+      Transform {
+        translation -0.05 0.06 1.12
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.78 0.72 0.48
+              emissiveColor 0.01 0.01 0.005
+              transparency 0.75
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.6
+              subdivision 2
+            }
+          }
+        ]
+      }
+        # Sphere 11 – Dispersing upper
+      Transform {
+        translation 0.04 -0.05 1.3
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.80 0.75 0.52
+              emissiveColor 0.005 0.005 0.002
+              transparency 0.8
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.65
+              subdivision 2
+            }
+          }
+        ]
+      }
+        # Sphere 12 – Wispy top
+      Transform {
+        translation -0.06 0.04 1.5
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.82 0.78 0.58
+              emissiveColor 0.003 0.003 0.001
+              transparency 0.84
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.7
+              subdivision 2
+            }
+          }
+        ]
+      }
+        # Sphere 13 – Wispy top
+      Transform {
+        translation 0.03 -0.03 1.7
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.85 0.80 0.62
+              emissiveColor 0.002 0.002 0.001
+              transparency 0.88
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.75
+              subdivision 2
+            }
+          }
+        ]
+      }
+        # Sphere 14 – Wispy top
+      Transform {
+        translation -0.02 0.05 1.9
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.87 0.82 0.65
+              emissiveColor 0.001 0.001 0.0005
+              transparency 0.92
+              metalness 0
+              roughness 1
+            }
+            geometry Sphere {
+              radius 0.8
+              subdivision 2
+            }
+          }
+        ]
+      }
+            ]
+      }
+    ]
+  }
+}

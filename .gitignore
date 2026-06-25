@@ -1,0 +1,96 @@
+# ============================================
+# Starling - Drone Yangin Tespit Projesi
+# .gitignore
+# ============================================
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Virtual environments
+venv*/
+env/
+.venv/
+ENV/
+
+# ---------- Root-level utility files ----------
+# Training scripts, helpers, drawing scripts etc.
+# (Only controllers/ and worlds/ source code goes to GitHub)
+/*.py
+/*.bat
+
+# Model weight files at root
+/*.pt
+
+# Diagrams/figures at root (auto-generated)
+/*.png
+
+# Markdown docs at root (except README.md)
+/*.md
+!README.md
+
+# Dataset config at root
+/dataset.yaml
+
+# ---------- YOLO / ML Training ----------
+# Training dataset images and labels (too large/many for GitHub, shared separately)
+images/
+labels/
+
+# Training run outputs (logs, weights, graphs)
+runs/
+
+# YOLO cache files
+*.cache
+
+# ---------- Large Binary Files ----------
+# Installers
+*.exe
+
+# Compressed archives (dataset zips, etc.)
+*.zip
+*.tar.gz
+*.rar
+*.7z
+
+# CLIP model (354MB - GitHub 100MB limitini asiyor)
+weights/
+
+# ---------- Webots IDE ----------
+# Webots project files (IDE auto-generated)
+*.wbproj
+
+# Webots build artifacts
+build/
+libraries/
+
+# ---------- OS & Editor ----------
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+._*
+
+# VS Code
+.vscode/
+
+# JetBrains
+.idea/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# ---------- Misc ----------
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+*~

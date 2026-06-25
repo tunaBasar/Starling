@@ -1,0 +1,322 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# A lightweight smoke plume visual effect built from overlapping translucent
+# gray spheres.  Uses Solid node so it can be recognized as a scene object.
+# Zero particle systems — negligible FPS impact.
+
+PROTO Smoke [
+  field SFVec3f    translation   0 0 0
+  field SFRotation rotation      0 0 1 0
+  field SFString   name          "smoke"
+  field SFFloat    smokeRadius   0.25
+  field SFVec3f    scale         1 1 1
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Transform {
+        scale IS scale
+        children [
+          # ═══════════════════════════════════════════════════════════════
+          #  DENSE BASE SMOKE — just above flame transition zone
+          # ═══════════════════════════════════════════════════════════════
+
+          # --- Lowest, darkest, densest ---
+          Pose {
+            translation 0.03 0.02 0
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.18 0.16 0.14
+                  emissiveColor 0.06 0.05 0.04
+                  transparency 0.35
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius IS smokeRadius
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Second base layer ---
+          Pose {
+            translation -0.04 0.03 0.06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.2 0.18 0.16
+                  emissiveColor 0.06 0.05 0.03
+                  transparency 0.38
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.28
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Third base, slightly larger ---
+          Pose {
+            translation 0.05 -0.02 0.12
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.22 0.2 0.18
+                  emissiveColor 0.05 0.04 0.03
+                  transparency 0.4
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.32
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # ═══════════════════════════════════════════════════════════════
+          #  RISING SMOKE — progressively lighter, larger, more transparent
+          # ═══════════════════════════════════════════════════════════════
+
+          # --- Rising layer 1 ---
+          Pose {
+            translation -0.06 0.04 0.22
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.25 0.23 0.21
+                  emissiveColor 0.04 0.04 0.03
+                  transparency 0.45
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.36
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Rising layer 2 ---
+          Pose {
+            translation 0.07 -0.03 0.34
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.28 0.26 0.24
+                  emissiveColor 0.04 0.03 0.03
+                  transparency 0.5
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.4
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Rising layer 3 ---
+          Pose {
+            translation -0.04 0.06 0.46
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.32 0.3 0.28
+                  emissiveColor 0.03 0.03 0.02
+                  transparency 0.55
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.44
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Mid-column 1 ---
+          Pose {
+            translation 0.05 0.05 0.6
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.35 0.33 0.31
+                  emissiveColor 0.03 0.02 0.02
+                  transparency 0.6
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.48
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Mid-column 2 ---
+          Pose {
+            translation -0.07 -0.04 0.76
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.38 0.36 0.34
+                  emissiveColor 0.02 0.02 0.02
+                  transparency 0.65
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.52
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # ═══════════════════════════════════════════════════════════════
+          #  DISPERSING UPPER SMOKE — fading out, widening
+          # ═══════════════════════════════════════════════════════════════
+
+          # --- Upper 1 ---
+          Pose {
+            translation 0.06 0.03 0.94
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.42 0.4 0.38
+                  emissiveColor 0.02 0.02 0.01
+                  transparency 0.7
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.56
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Upper 2 ---
+          Pose {
+            translation -0.05 0.06 1.12
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.45 0.43 0.41
+                  emissiveColor 0.015 0.015 0.01
+                  transparency 0.75
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.6
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Upper 3 (near top) ---
+          Pose {
+            translation 0.04 -0.05 1.3
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.48 0.46 0.44
+                  emissiveColor 0.01 0.01 0.01
+                  transparency 0.8
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.65
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # ═══════════════════════════════════════════════════════════════
+          #  WISPY TOP — nearly invisible, maximum spread
+          # ═══════════════════════════════════════════════════════════════
+
+          # --- Wisp 1 ---
+          Pose {
+            translation -0.06 0.04 1.5
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.52 0.5 0.48
+                  emissiveColor 0.008 0.008 0.008
+                  transparency 0.84
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.7
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Wisp 2 (topmost) ---
+          Pose {
+            translation 0.03 -0.03 1.7
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.55 0.53 0.51
+                  emissiveColor 0.005 0.005 0.005
+                  transparency 0.88
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.75
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Wisp 3 (final fade) ---
+          Pose {
+            translation -0.02 0.05 1.9
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.58 0.56 0.54
+                  emissiveColor 0.003 0.003 0.003
+                  transparency 0.92
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.8
+                  subdivision 2
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

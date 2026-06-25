@@ -1,0 +1,230 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# A lightweight fire visual effect built from overlapping emissive spheres.
+# Uses Solid node so it can be recognized as a scene object.
+# Zero particle systems — negligible FPS impact.
+
+PROTO Fire [
+  field SFVec3f    translation  0 0 0
+  field SFRotation rotation     0 0 1 0
+  field SFString   name         "fire"
+  field SFFloat    fireRadius   0.35
+  field SFVec3f    scale        1 1 1
+]
+{
+  Solid {
+    translation IS translation
+    rotation IS rotation
+    name IS name
+    children [
+      Transform {
+        scale IS scale
+        children [
+          # ═══════════════════════════════════════════════════════════════
+          #  FLAME CORE — white-hot inner center
+          # ═══════════════════════════════════════════════════════════════
+          Pose {
+            translation 0 0 0
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0.97 0.6
+                  emissiveColor 1 0.95 0.5
+                  transparency 0.15
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius IS fireRadius
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Bright yellow-orange, slightly above core ---
+          Pose {
+            translation 0.04 -0.03 0.06
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0.85 0.15
+                  emissiveColor 1 0.8 0.1
+                  transparency 0.2
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.38
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Orange body, mid flame ---
+          Pose {
+            translation -0.05 0.04 0.14
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0.55 0.0
+                  emissiveColor 1 0.5 0.0
+                  transparency 0.25
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.42
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Deep orange, rising ---
+          Pose {
+            translation 0.06 0.02 0.24
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0.4 0.0
+                  emissiveColor 0.95 0.35 0.0
+                  transparency 0.3
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.36
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Orange-red upper ---
+          Pose {
+            translation -0.03 -0.04 0.34
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.95 0.25 0.0
+                  emissiveColor 0.9 0.2 0.0
+                  transparency 0.35
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.3
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Red flame tip ---
+          Pose {
+            translation 0.02 0.03 0.42
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.85 0.12 0.0
+                  emissiveColor 0.8 0.1 0.0
+                  transparency 0.42
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.22
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Secondary red tip (asymmetric) ---
+          Pose {
+            translation -0.06 0.02 0.48
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.75 0.08 0.0
+                  emissiveColor 0.7 0.08 0.0
+                  transparency 0.5
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.18
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # --- Dark red dying tip ---
+          Pose {
+            translation 0.04 -0.02 0.54
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.6 0.05 0.0
+                  emissiveColor 0.5 0.05 0.0
+                  transparency 0.55
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.14
+                  subdivision 2
+                }
+              }
+            ]
+          }
+
+          # ═══════════════════════════════════════════════════════════════
+          #  GLOW HALO — ambient warm light scatter around base
+          # ═══════════════════════════════════════════════════════════════
+          Pose {
+            translation 0 0 0.1
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 1 0.4 0.05
+                  emissiveColor 0.5 0.15 0.0
+                  transparency 0.78
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.6
+                  subdivision 1
+                }
+              }
+            ]
+          }
+
+          # --- Upper warm haze ---
+          Pose {
+            translation 0 0 0.3
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.8 0.25 0.02
+                  emissiveColor 0.3 0.08 0.0
+                  transparency 0.85
+                  metalness 0
+                  roughness 1
+                }
+                geometry Sphere {
+                  radius 0.55
+                  subdivision 1
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
